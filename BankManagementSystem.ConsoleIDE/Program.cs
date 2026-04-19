@@ -1,9 +1,12 @@
-﻿namespace BankManagementSystem.ConsoleIDE;
+﻿using BankManagementSystem.Domain.BankSystemContext;
+
+namespace BankManagementSystem.ConsoleIDE;
 
 class Program
 {
     static void Main(string[] args)
     {
-        Console.WriteLine("Hello, World!");
+        BankSystemContext context = new BankSystemContext();
+        context.Database.EnsureCreated();
     }
 }
