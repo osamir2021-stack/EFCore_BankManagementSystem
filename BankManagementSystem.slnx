@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="BankManagementSystem.ConsoleIDE/BankManagementSystem.ConsoleIDE.csproj" />
+  <Project Path="BankManagementSystem.Domain/BankManagementSystem.Domain.csproj" />
+  <Project Path="BankManagementSystem.Infrastructure/BankManagementSystem.Infrastructure.csproj" />
+</Solution>
