@@ -16,7 +16,7 @@ namespace BankManagementSystem.Domain.Migrations
         // If you encounter a merge conflict in the line below, it means you need to
         // discard one of the migration branches and recreate its migrations on top of
         // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-        public override string LatestMigrationId => "20260419215749_Initial_migration_branch_manager_tables";
+        public override string LatestMigrationId => "20260419225116_account_transaction_tables_with_relations";
 
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
@@ -26,6 +26,39 @@ namespace BankManagementSystem.Domain.Migrations
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
+
+            modelBuilder.Entity("BankManagementSystem.Infrastructure.Entities.Account", b =>
+                {
+                    b.Property<Guid>("AccountNumber")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("AccountType")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar")
+                        .HasDefaultValueSql("'Savings'");
+
+                    b.Property<decimal>("Balance")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("decimal(18,2)")
+                        .HasDefaultValueSql("0.00");
+
+                    b.Property<Guid>("BranchId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("OpenDate")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime")
+                        .HasDefaultValueSql("GETDATE()");
+
+                    b.HasKey("AccountNumber");
+
+                    b.HasIndex("BranchId");
+
+                    b.ToTable("Accounts", "Bank");
+                });
 
             modelBuilder.Entity("BankManagementSystem.Infrastructure.Entities.Branch", b =>
                 {
@@ -92,6 +125,51 @@ namespace BankManagementSystem.Domain.Migrations
                     b.ToTable("Managers", "Bank");
                 });
 
+            modelBuilder.Entity("BankManagementSystem.Infrastructure.Entities.Transaction", b =>
+                {
+                    b.Property<Guid>("TransactionId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("AccountId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("Note")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("TransactionDate")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime")
+                        .HasDefaultValueSql("GETDATE()");
+
+                    b.Property<string>("TransactionType")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
+                        .HasDefaultValueSql("'Deposit'");
+
+                    b.HasKey("TransactionId");
+
+                    b.HasIndex("AccountId");
+
+                    b.ToTable("Transactions", "Bank");
+                });
+
+            modelBuilder.Entity("BankManagementSystem.Infrastructure.Entities.Account", b =>
+                {
+                    b.HasOne("BankManagementSystem.Infrastructure.Entities.Branch", "Branch")
+                        .WithMany("Accounts")
+                        .HasForeignKey("BranchId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Branch");
+                });
+
             modelBuilder.Entity("BankManagementSystem.Infrastructure.Entities.Manager", b =>
                 {
                     b.HasOne("BankManagementSystem.Infrastructure.Entities.Branch", "Branch")
@@ -103,8 +181,26 @@ namespace BankManagementSystem.Domain.Migrations
                     b.Navigation("Branch");
                 });
 
+            modelBuilder.Entity("BankManagementSystem.Infrastructure.Entities.Transaction", b =>
+                {
+                    b.HasOne("BankManagementSystem.Infrastructure.Entities.Account", "Account")
+                        .WithMany("Transactions")
+                        .HasForeignKey("AccountId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Account");
+                });
+
+            modelBuilder.Entity("BankManagementSystem.Infrastructure.Entities.Account", b =>
+                {
+                    b.Navigation("Transactions");
+                });
+
             modelBuilder.Entity("BankManagementSystem.Infrastructure.Entities.Branch", b =>
                 {
+                    b.Navigation("Accounts");
+
                     b.Navigation("Manager")
                         .IsRequired();
                 });
