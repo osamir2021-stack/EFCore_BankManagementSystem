@@ -1,4 +1,6 @@
-﻿namespace BankManagementSystem.Infrastructure.Entities;
+﻿using BankManagementSystem.Infrastructure.Enums;
+
+namespace BankManagementSystem.Infrastructure.Entities;
 
 public class Customer
 {
@@ -10,10 +12,5 @@ public class Customer
     public DateTime? BirthDate { get; set; }
     public Gender Gender { get; set; }
     public string NationalIdentificationNumber { get; set; } = string.Empty;
-}
-
-public enum Gender
-{
-    Male = 1,
-    Female
+    public ICollection<CustomerAccounts> CustomerAccounts { get; set; } = [];
 }

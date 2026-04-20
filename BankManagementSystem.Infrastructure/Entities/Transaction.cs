@@ -1,4 +1,6 @@
-﻿namespace BankManagementSystem.Infrastructure.Entities;
+﻿using BankManagementSystem.Infrastructure.Enums;
+
+namespace BankManagementSystem.Infrastructure.Entities;
 
 public class Transaction
 {
@@ -10,11 +12,4 @@ public class Transaction
     
     public Guid AccountId { get; set; }
     public Account Account { get; set; }
-}
-
-public enum TransactionType
-{
-    Deposit,
-    Withdrawal,
-    Transfer
 }

@@ -22,4 +22,5 @@ public class BankSystemContext : DbContext
     public DbSet<Transaction> Transactions =>  Set<Transaction>();
     public DbSet<Account> Accounts =>  Set<Account>();
     public DbSet<Customer> Customers =>  Set<Customer>();
+    public DbSet<CustomerAccounts> CustomerAccounts =>  Set<CustomerAccounts>();
 }

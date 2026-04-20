@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BankManagementSystem.Infrastructure")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+76d90f996b783b83e71a3954612268acee26f66a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1d6ab267ca45d8dfae77d3c8067d0513df52c14c")]
 [assembly: System.Reflection.AssemblyProductAttribute("BankManagementSystem.Infrastructure")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BankManagementSystem.Infrastructure")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -1,4 +1,6 @@
-﻿namespace BankManagementSystem.Infrastructure.Entities;
+﻿using BankManagementSystem.Infrastructure.Enums;
+
+namespace BankManagementSystem.Infrastructure.Entities;
 
 public class Account
 {
@@ -11,12 +13,5 @@ public class Account
     public Branch Branch { get; set; }
     
     public ICollection<Transaction> Transactions { get; set; } = [];
-}
-
-public enum AccountType
-{
-    Deposit = 1,
-    Withdrawal,
-    Transfer,
-    Saving
+    public ICollection<CustomerAccounts> CustomerAccounts { get; set; } = [];
 }

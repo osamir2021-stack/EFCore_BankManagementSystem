@@ -16,7 +16,7 @@ namespace BankManagementSystem.Domain.Migrations
         // If you encounter a merge conflict in the line below, it means you need to
         // discard one of the migration branches and recreate its migrations on top of
         // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-        public override string LatestMigrationId => "20260420122559_add_customer_table_schema";
+        public override string LatestMigrationId => "20260420125301_add_customer_accounts_junction_table";
 
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
@@ -138,6 +138,44 @@ namespace BankManagementSystem.Domain.Migrations
                     b.ToTable("Customers", "Bank");
                 });
 
+            modelBuilder.Entity("BankManagementSystem.Infrastructure.Entities.CustomerAccounts", b =>
+                {
+                    b.Property<Guid>("CustomerAccountId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("CustomerId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("AccountNumber")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("AccountStatus")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
+                        .HasColumnName("AccountStatus");
+
+                    b.Property<DateTime>("OwnerShipStartDate")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime")
+                        .HasDefaultValueSql("GETDATE()");
+
+                    b.Property<string>("OwnerShipType")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
+                        .HasColumnName("OwnerShipType");
+
+                    b.HasKey("CustomerAccountId", "CustomerId")
+                        .HasName("PK_CustomerAccounts");
+
+                    b.HasIndex("AccountNumber");
+
+                    b.HasIndex("CustomerId");
+
+                    b.ToTable("CustomerAccounts", "Bank");
+                });
+
             modelBuilder.Entity("BankManagementSystem.Infrastructure.Entities.Manager", b =>
                 {
                     b.Property<Guid>("Id")
@@ -221,6 +259,25 @@ namespace BankManagementSystem.Domain.Migrations
                     b.Navigation("Branch");
                 });
 
+            modelBuilder.Entity("BankManagementSystem.Infrastructure.Entities.CustomerAccounts", b =>
+                {
+                    b.HasOne("BankManagementSystem.Infrastructure.Entities.Account", "Account")
+                        .WithMany("CustomerAccounts")
+                        .HasForeignKey("AccountNumber")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("BankManagementSystem.Infrastructure.Entities.Customer", "Customer")
+                        .WithMany("CustomerAccounts")
+                        .HasForeignKey("CustomerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Account");
+
+                    b.Navigation("Customer");
+                });
+
             modelBuilder.Entity("BankManagementSystem.Infrastructure.Entities.Manager", b =>
                 {
                     b.HasOne("BankManagementSystem.Infrastructure.Entities.Branch", "Branch")
@@ -245,6 +302,8 @@ namespace BankManagementSystem.Domain.Migrations
 
             modelBuilder.Entity("BankManagementSystem.Infrastructure.Entities.Account", b =>
                 {
+                    b.Navigation("CustomerAccounts");
+
                     b.Navigation("Transactions");
                 });
 
@@ -254,6 +313,11 @@ namespace BankManagementSystem.Domain.Migrations
 
                     b.Navigation("Manager")
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("BankManagementSystem.Infrastructure.Entities.Customer", b =>
+                {
+                    b.Navigation("CustomerAccounts");
                 });
 #pragma warning restore 612, 618
         }
