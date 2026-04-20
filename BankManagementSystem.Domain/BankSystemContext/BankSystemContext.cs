@@ -19,4 +19,7 @@ public class BankSystemContext : DbContext
     }
     public DbSet<Branch> Branches =>  Set<Branch>();
     public DbSet<Manager>  Managers =>  Set<Manager>();
+    public DbSet<Transaction> Transactions =>  Set<Transaction>();
+    public DbSet<Account> Accounts =>  Set<Account>();
+    public DbSet<Customer> Customers =>  Set<Customer>();
 }

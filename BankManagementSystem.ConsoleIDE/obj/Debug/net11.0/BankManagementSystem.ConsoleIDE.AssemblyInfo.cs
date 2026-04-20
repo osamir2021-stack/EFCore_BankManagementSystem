@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BankManagementSystem.ConsoleIDE")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+eedb62fa2a038caf4e3e908a12694bc993aa3077")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+76d90f996b783b83e71a3954612268acee26f66a")]
 [assembly: System.Reflection.AssemblyProductAttribute("BankManagementSystem.ConsoleIDE")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BankManagementSystem.ConsoleIDE")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

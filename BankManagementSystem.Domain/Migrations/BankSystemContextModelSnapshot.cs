@@ -16,7 +16,7 @@ namespace BankManagementSystem.Domain.Migrations
         // If you encounter a merge conflict in the line below, it means you need to
         // discard one of the migration branches and recreate its migrations on top of
         // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-        public override string LatestMigrationId => "20260419225116_account_transaction_tables_with_relations";
+        public override string LatestMigrationId => "20260420122559_add_customer_table_schema";
 
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
@@ -85,6 +85,57 @@ namespace BankManagementSystem.Domain.Migrations
                         .HasName("PK_Branch");
 
                     b.ToTable("Branches", "Bank");
+                });
+
+            modelBuilder.Entity("BankManagementSystem.Infrastructure.Entities.Customer", b =>
+                {
+                    b.Property<Guid>("CustomerId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Address")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar")
+                        .HasColumnName("Address");
+
+                    b.Property<DateTime?>("BirthDate")
+                        .HasColumnType("datetime")
+                        .HasColumnName("BirthDate");
+
+                    b.Property<string>("Email")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar")
+                        .HasColumnName("Email");
+
+                    b.Property<string>("FullName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar")
+                        .HasColumnName("FullName");
+
+                    b.Property<string>("Gender")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar")
+                        .HasColumnName("Gender");
+
+                    b.Property<string>("NationalIdentificationNumber")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar")
+                        .HasColumnName("NationalNumber");
+
+                    b.Property<string>("Phone")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar")
+                        .HasColumnName("Phone");
+
+                    b.HasKey("CustomerId")
+                        .HasName("PK_Customer");
+
+                    b.ToTable("Customers", "Bank");
                 });
 
             modelBuilder.Entity("BankManagementSystem.Infrastructure.Entities.Manager", b =>
