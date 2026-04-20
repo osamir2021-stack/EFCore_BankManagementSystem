@@ -2,7 +2,7 @@
 
 namespace BankManagementSystem.Infrastructure.Entities;
 
-public class Customer
+public class Customer : BaseEntity
 {
     public Guid CustomerId { get; set; } =  Guid.NewGuid();
     public string FullName { get; set; } = string.Empty;
