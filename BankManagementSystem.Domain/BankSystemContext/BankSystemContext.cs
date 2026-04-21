@@ -12,14 +12,13 @@ public class BankSystemContext : DbContext
     {
         optionsBuilder.UseSqlServer(_connectionString)
             .EnableSensitiveDataLogging()
-            .AddInterceptors(new AuditInterceptor());
+            .AddInterceptors(new AuditInterceptor(new DefaultAuditContext()));
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(BankSystemContext).Assembly);
 
-        // Apply global query filters for soft delete
         foreach (var entityType in modelBuilder.Model.GetEntityTypes())
         {
             if (typeof(BaseEntity).IsAssignableFrom(entityType.ClrType))
