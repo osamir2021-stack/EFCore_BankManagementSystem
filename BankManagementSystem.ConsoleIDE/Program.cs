@@ -1,7 +1,4 @@
 using BankManagementSystem.ConsoleIDE.Services;
-using BankManagementSystem.Domain.BankSystemContext;
-using BankManagementSystem.Domain.DataSeeding;
-using Microsoft.EntityFrameworkCore;
 
 namespace BankManagementSystem.ConsoleIDE;
 
@@ -13,10 +10,10 @@ public class Program
 
         Console.WriteLine("Initializing database and seeding data...");
         await context.Database.MigrateAsync();
-        
+
         var seeder = new DataSeeder(context);
         await seeder.SeedAllAsync(branchesCount: 5, customersCount: 20, accountsPerCustomer: 2);
-        
+
         Console.WriteLine("Data seeded successfully!");
         Console.WriteLine("\nPress any key to continue to the main menu...");
         Console.ReadKey(true);
